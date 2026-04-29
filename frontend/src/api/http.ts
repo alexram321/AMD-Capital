@@ -1,0 +1,15 @@
+import axios from 'axios'
+
+const http = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8000/api',
+  headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+})
+
+http.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    return Promise.reject(error)
+  },
+)
+
+export default http

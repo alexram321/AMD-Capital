@@ -1,0 +1,14 @@
+[
+  { "id": 1,  "descripcion": "Samsung Galaxy A15" },
+  { "id": 2,  "descripcion": "Samsung Galaxy A25" },
+  { "id": 3,  "descripcion": "Samsung Galaxy A35" },
+  { "id": 4,  "descripcion": "Samsung Galaxy A55" },
+  { "id": 5,  "descripcion": "iPhone 14" },
+  { "id": 6,  "descripcion": "iPhone 15" },
+  { "id": 7,  "descripcion": "iPhone 15 Pro" },
+  { "id": 8,  "descripcion": "Motorola Moto G54" },
+  { "id": 9,  "descripcion": "Motorola Moto G84" },
+  { "id": 10, "descripcion": "Xiaomi Redmi Note 13" },
+  { "id": 11, "descripcion": "Xiaomi POCO X6" },
+  { "id": 12, "descripcion": "TCL 40 SE" }
+]

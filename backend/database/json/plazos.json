@@ -1,0 +1,8 @@
+[
+  { "id": 1, "descripcion": "3 meses" },
+  { "id": 2, "descripcion": "6 meses" },
+  { "id": 3, "descripcion": "9 meses" },
+  { "id": 4, "descripcion": "12 meses" },
+  { "id": 5, "descripcion": "18 meses" },
+  { "id": 6, "descripcion": "24 meses" }
+]

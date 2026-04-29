@@ -1,0 +1,673 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Prospectos API",
+        "description": "Documentacion de APIs",
+        "contact": {
+            "name": "Equipo de Desarrollo"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000"
+        }
+    ],
+    "paths": {
+        "/api/catalogos/estados": {
+            "get": {
+                "tags": [
+                    "Catálogos"
+                ],
+                "summary": "Listar todos los estados",
+                "description": "Devuelve los 32 estados de la República Mexicana ordenados alfabéticamente.",
+                "operationId": "3d601089916a0511cfe24fa4c6b62795",
+                "responses": {
+                    "200": {
+                        "description": "Lista de estados",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Estado"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/catalogos/ciudades": {
+            "get": {
+                "tags": [
+                    "Catálogos"
+                ],
+                "summary": "Listar ciudades por estado",
+                "description": "Devuelve las ciudades que pertenecen al estado indicado mediante su clave (c_estado).",
+                "operationId": "d2665b55143b9a5b4024a2d7c2f18d49",
+                "parameters": [
+                    {
+                        "name": "estado",
+                        "in": "query",
+                        "description": "Clave del estado (campo c_estado). Ejemplos: CHI, NL, JAL, CDMX",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "CHI"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Lista de ciudades del estado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Ciudad"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Parámetro estado requerido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/catalogos/plazos": {
+            "get": {
+                "tags": [
+                    "Catálogos"
+                ],
+                "summary": "Listar plazos de financiamiento",
+                "description": "Devuelve los plazos disponibles: 3, 6, 9, 12, 18 y 24 meses.",
+                "operationId": "97ff204904581f82cdb394cd86e7c00f",
+                "responses": {
+                    "200": {
+                        "description": "Lista de plazos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Plazo"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/catalogos/equipos": {
+            "get": {
+                "tags": [
+                    "Catálogos"
+                ],
+                "summary": "Listar equipos disponibles",
+                "description": "Devuelve el catálogo de equipos que se pueden financiar.",
+                "operationId": "4dbb7291cd966767a748cd0afb3c4eba",
+                "responses": {
+                    "200": {
+                        "description": "Lista de equipos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Equipo"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/prospectos": {
+            "get": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Listar todos los prospectos",
+                "description": "Devuelve todos los prospectos ordenados del más reciente al más antiguo.",
+                "operationId": "bd55daccddce59eca65f548eb3aba9b2",
+                "responses": {
+                    "200": {
+                        "description": "Lista de prospectos",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Prospecto"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Crear un nuevo prospecto",
+                "operationId": "12e5f72fb9ac0f79a94a94e9989dc62e",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProspectoPayload"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Prospecto creado exitosamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Prospecto"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Error de validación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/prospectos/{id}": {
+            "get": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Obtener un prospecto por ID",
+                "operationId": "bff58f516e7cbd86dd278b5f75a8b4f2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del prospecto",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Prospecto encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Prospecto"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Actualizar un prospecto existente",
+                "operationId": "809787c76f6ece96b6ba506b21d30714",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del prospecto a actualizar",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ProspectoPayload"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Prospecto actualizado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/Prospecto"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Error de validación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Eliminar un prospecto",
+                "operationId": "75c4444d9db2ce476140d95cf03085cc",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID del prospecto a eliminar",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Eliminado correctamente",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Prospecto eliminado correctamente."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "No encontrado",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/NotFound"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/prospectos/check/nombre": {
+            "get": {
+                "tags": [
+                    "Prospectos"
+                ],
+                "summary": "Verificar si un nombre ya está registrado",
+                "description": "Útil para validación en tiempo real desde el formulario. Acepta `exclude_id` para ignorar el registro actual en edición.",
+                "operationId": "54f6a2e464c1eb8d498a33e96b130ab4",
+                "parameters": [
+                    {
+                        "name": "nombre",
+                        "in": "query",
+                        "description": "Nombre a verificar",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "María González López"
+                        }
+                    },
+                    {
+                        "name": "exclude_id",
+                        "in": "query",
+                        "description": "ID del prospecto a excluir (para modo edición)",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Resultado de la verificación",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "exists": {
+                                            "type": "boolean",
+                                            "example": true
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Parámetro nombre requerido",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Prospecto": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "folio": {
+                        "type": "string",
+                        "example": "00001"
+                    },
+                    "nombre": {
+                        "type": "string",
+                        "example": "María González López"
+                    },
+                    "telefono": {
+                        "type": "string",
+                        "example": "6561234567"
+                    },
+                    "direccion": {
+                        "type": "string",
+                        "example": "Av. Tecnológico 1234, Col. Centro"
+                    },
+                    "ciudad_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "estado_id": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "referencia": {
+                        "type": "string",
+                        "example": "6569876543"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "maria@email.com"
+                    },
+                    "equipo_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "plazo_id": {
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "apertura": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-15"
+                    },
+                    "enganche": {
+                        "type": "string",
+                        "example": "500.00"
+                    },
+                    "total_equipo": {
+                        "type": "string",
+                        "example": "4999.00"
+                    },
+                    "registro": {
+                        "type": "string",
+                        "format": "date-time",
+                        "example": "2024-01-15 10:30:00"
+                    }
+                },
+                "type": "object"
+            },
+            "ProspectoPayload": {
+                "required": [
+                    "nombre",
+                    "telefono",
+                    "ciudad_id",
+                    "estado_id",
+                    "plazo_id",
+                    "apertura",
+                    "enganche",
+                    "total_equipo"
+                ],
+                "properties": {
+                    "nombre": {
+                        "type": "string",
+                        "example": "María González López",
+                        "maxLength": 100,
+                        "minLength": 5
+                    },
+                    "telefono": {
+                        "description": "Exactamente 10 dígitos",
+                        "type": "string",
+                        "example": "6561234567"
+                    },
+                    "direccion": {
+                        "type": "string",
+                        "example": "Av. Tecnológico 1234",
+                        "maxLength": 100
+                    },
+                    "ciudad_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "estado_id": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "referencia": {
+                        "description": "10 dígitos, opcional",
+                        "type": "string",
+                        "example": "6569876543"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "maria@email.com"
+                    },
+                    "equipo_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "plazo_id": {
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "apertura": {
+                        "type": "string",
+                        "format": "date",
+                        "example": "2024-01-15"
+                    },
+                    "enganche": {
+                        "type": "number",
+                        "example": 500
+                    },
+                    "total_equipo": {
+                        "type": "number",
+                        "example": 4999
+                    }
+                },
+                "type": "object"
+            },
+            "ValidationError": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "El nombre es obligatorio."
+                    },
+                    "errors": {
+                        "type": "object",
+                        "example": {
+                            "nombre": [
+                                "El nombre debe tener al menos 5 caracteres."
+                            ]
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "NotFound": {
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "Prospecto no encontrado."
+                    }
+                },
+                "type": "object"
+            },
+            "Estado": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 6
+                    },
+                    "c_estado": {
+                        "type": "string",
+                        "example": "CHI"
+                    },
+                    "descripcion": {
+                        "type": "string",
+                        "example": "Chihuahua"
+                    }
+                },
+                "type": "object"
+            },
+            "Ciudad": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "c_estado": {
+                        "type": "string",
+                        "example": "CHI"
+                    },
+                    "descripcion": {
+                        "type": "string",
+                        "example": "Ciudad Juárez"
+                    }
+                },
+                "type": "object"
+            },
+            "Plazo": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 4
+                    },
+                    "descripcion": {
+                        "type": "string",
+                        "example": "12 meses"
+                    }
+                },
+                "type": "object"
+            },
+            "Equipo": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "descripcion": {
+                        "type": "string",
+                        "example": "Samsung Galaxy A15"
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Prospectos"
+        },
+        {
+            "name": "Catálogos"
+        }
+    ]
+}
